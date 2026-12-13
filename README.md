@@ -69,9 +69,6 @@ Balances are kept as whole cents in a 64-bit integer, never as `double`, so `0.1
 
 No login, no encryption, no interest, no transfers between accounts, and one file on one machine. It is a learning tool.
 
-## Licence
-
-MIT, in [LICENSE](LICENSE).
 
 ## Author
 
