@@ -11,6 +11,14 @@ g++ -std=c++17 -O2 -o banklite banklite.cpp
 
 Single source file, no dependencies.
 
+## Tests
+
+```
+python3 tests/test_banklite.py
+```
+
+The tests build the program with `g++` and drive the real command line: 22 checks over money precision, refused input, saving and loading.
+
 ## Commands
 
 | Command | Arguments | What it does |
@@ -50,6 +58,12 @@ ID    Name                      Balance
 ## Data
 
 Everything is kept in `banklite.db` next to the program, one line per account followed by its history lines. Delete the file to start clean.
+
+The file is written to `banklite.db.tmp` first and then renamed over the old one, so a crash or a full disk cannot leave a half written or empty file. If the data file exists but cannot be read, the program refuses to run and changes nothing. Old files written by earlier versions still load, including balances saved in floating point form such as `650.5` or `1e+06`.
+
+## Money and input
+
+Balances are kept as whole cents in a 64-bit integer, never as `double`, so `0.10` plus `0.20` is exactly `0.30`. Amounts are digits with up to two decimals and no minus sign; anything else is refused with the reason instead of being read as a number. A balance cannot go below zero: a withdrawal larger than the balance is refused and written into the history, and a balance cannot pass `9999999999.99`. Account IDs must be numbers.
 
 ## What it does not do
 
