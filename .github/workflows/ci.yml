@@ -1,0 +1,13 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compile:
+    uses: ahmedsaakr2007-arch/dev-standards/.github/workflows/ci-cpp.yml@main
+    with:
+      source: banklite.cpp
+      test: "python3 tests/test_banklite.py"
