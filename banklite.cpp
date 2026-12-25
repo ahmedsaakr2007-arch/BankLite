@@ -1,3 +1,4 @@
+#error "gate proof: this line must stop the build"
 // BankLite - console bank account manager in C++
 //
 // Money is kept as whole cents in a 64-bit integer, never as a floating point
